@@ -2,6 +2,7 @@
 
 WasteWise is a full-stack smart waste segregation platform that incentivizes citizens to correctly sort household waste into categories (wet, dry, recyclable, e-waste, hazardous) using computer vision AI. Verified contributions reward citizens with **Green Coins**, an immutable ledger-backed digital currency redeemable for discounts at approved local merchant partners.
 
+Live Deployed Link : https://waste-wise-6ylv.vercel.app/
 ---
 
 ## Table of Contents
