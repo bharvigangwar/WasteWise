@@ -1,0 +1,24 @@
+{
+  "name": "wastewise",
+  "version": "1.0.0",
+  "description": "WasteWise - AI-Powered Waste Segregation and Rewards Platform",
+  "private": true,
+  "main": "run.js",
+  "scripts": {
+    "dev": "node run.js --dev",
+    "start": "node run.js",
+    "build": "npm --prefix client run build",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "test:ai": "npm --prefix server run test:ai",
+    "test:e2e": "node server/scripts/testE2E.js"
+  },
+  "keywords": [
+    "waste-management",
+    "gemini-vision",
+    "green-coins",
+    "nextjs",
+    "express"
+  ],
+  "author": "WasteWise Team",
+  "license": "ISC"
+}

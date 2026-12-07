@@ -545,7 +545,7 @@ export default function DashboardPage() {
                       placeholder="e.g. Green Leaf Cafe or Fresh Organic Mart"
                       value={regFormData.name}
                       onChange={(e) => setRegFormData({ ...regFormData, name: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
@@ -559,7 +559,7 @@ export default function DashboardPage() {
                       placeholder="e.g. Shop 12, Main Market, Sector 4"
                       value={regFormData.address}
                       onChange={(e) => setRegFormData({ ...regFormData, address: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
@@ -570,7 +570,7 @@ export default function DashboardPage() {
                     <select
                       value={regFormData.category}
                       onChange={(e) => setRegFormData({ ...regFormData, category: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     >
                       <option value="Grocery & Essentials">Grocery & Essentials</option>
                       <option value="Cafe & Bakery">Cafe & Bakery</option>
@@ -589,7 +589,7 @@ export default function DashboardPage() {
                       placeholder="e.g. 10% off bill or ₹1 discount per Green Coin"
                       value={regFormData.discountOffer}
                       onChange={(e) => setRegFormData({ ...regFormData, discountOffer: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
@@ -602,7 +602,7 @@ export default function DashboardPage() {
                       placeholder="Tell citizens about your sustainable products..."
                       value={regFormData.description}
                       onChange={(e) => setRegFormData({ ...regFormData, description: e.target.value })}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
 
@@ -674,7 +674,7 @@ export default function DashboardPage() {
                         required
                         value={voucherCodeInput}
                         onChange={(e) => setVoucherCodeInput(e.target.value.toUpperCase())}
-                        className="flex-1 px-4 py-3 border border-gray-300 rounded-xl font-mono text-lg uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="flex-1 px-4 py-3 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-xl font-mono text-lg uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-emerald-500"
                       />
                       <button
                         type="submit"

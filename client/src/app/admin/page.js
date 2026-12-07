@@ -515,7 +515,7 @@ export default function AdminPage() {
                               placeholder="Review note (optional)"
                               value={reviewNote}
                               onChange={(e) => setReviewNote(e.target.value)}
-                              className="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs"
+                              className="w-full px-3 py-1.5 bg-white text-gray-900 placeholder-gray-600 border border-gray-300 rounded-lg text-xs"
                             />
                             <div className="flex gap-2">
                               <button
@@ -755,7 +755,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setRules({ ...rules, confidenceThreshold: parseFloat(e.target.value) || 0.75 })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
                   />
                   <p className="text-[11px] text-gray-400 mt-1">
                     Submissions at or above this confidence are auto-approved. Below this, sent to pending review.
@@ -774,7 +774,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setRules({ ...rules, dailyContributionLimit: parseInt(e.target.value, 10) || 5 })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
                   />
                   <p className="text-[11px] text-gray-400 mt-1">
                     Maximum contributions allowed per citizen within 24 hours.
@@ -795,7 +795,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setRules({ ...rules, minRedeemCoins: parseInt(e.target.value, 10) || 20 })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
                   />
                 </div>
 
@@ -813,7 +813,7 @@ export default function AdminPage() {
                         maxRedeemCoinsPerTransaction: parseInt(e.target.value, 10) || 500,
                       })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
                   />
                 </div>
 
@@ -829,7 +829,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setRules({ ...rules, coinValueInRupees: parseFloat(e.target.value) || 1.0 })
                     }
-                    className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-purple-500 font-bold"
                   />
                 </div>
               </div>

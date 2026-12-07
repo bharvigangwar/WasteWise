@@ -2,9 +2,11 @@
  * Redemption Controller
  * Implements citizen voucher creation, merchant code confirmation, voucher cancellation,
  * and automatic coin refunding for expired vouchers according to program rules.
+ * Enforces ObjectId integrity and input bounds checking.
  */
 
 const crypto = require('crypto');
+const mongoose = require('mongoose');
 const Redemption = require('../models/Redemption');
 const Business = require('../models/Business');
 const ProgramRule = require('../models/ProgramRule');
@@ -29,17 +31,17 @@ const createRedemption = async (req, res, next) => {
     const { businessId, coins } = req.body;
 
     const coinsToRedeem = parseInt(coins, 10);
-    if (!coinsToRedeem || coinsToRedeem <= 0) {
+    if (!coinsToRedeem || isNaN(coinsToRedeem) || coinsToRedeem <= 0) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide a valid positive coin amount to redeem.',
+        message: 'Please provide a valid positive integer coin amount to redeem.',
       });
     }
 
-    if (!businessId) {
+    if (!businessId || !mongoose.Types.ObjectId.isValid(businessId)) {
       return res.status(400).json({
         success: false,
-        message: 'Please specify the target business partner.',
+        message: 'Please specify a valid business partner identifier.',
       });
     }
 
@@ -139,7 +141,7 @@ const confirmRedemption = async (req, res, next) => {
   try {
     const { code } = req.body;
 
-    if (!code) {
+    if (!code || typeof code !== 'string') {
       return res.status(400).json({
         success: false,
         message: 'Please provide the redemption voucher code.',
@@ -231,6 +233,13 @@ const confirmRedemption = async (req, res, next) => {
  */
 const cancelRedemption = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid voucher ID.',
+      });
+    }
+
     const redemption = await Redemption.findOne({
       _id: req.params.id,
       user: req.user._id,

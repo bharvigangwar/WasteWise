@@ -12,10 +12,12 @@ const {
 } = require('../controllers/contributionController');
 const { protect, authorize } = require('../middleware/auth');
 const { uploadSingleImage } = require('../middleware/upload');
+const { uploadLimiter } = require('../middleware/rateLimiter');
 
 // Citizen upload endpoint (requires authentication and 'citizen' role)
 router.post(
   '/',
+  uploadLimiter,
   protect,
   authorize('citizen'),
   uploadSingleImage('image'),

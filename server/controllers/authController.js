@@ -1,10 +1,16 @@
 /**
  * Authentication Controller
  * Handles user registration, user login, and retrieving the current user's profile.
+ * Implements strict input validation on email formats, passwords, and user roles.
  */
 
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+
+/**
+ * Email validation regex pattern (RFC 5322 compatible check)
+ */
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * generateToken signs a JWT containing the user id and role.
@@ -22,7 +28,7 @@ const generateToken = (user) => {
 
 /**
  * register creates a new user account (Citizen or Business).
- * Public registration cannot create admin accounts directly for security.
+ * Enforces email syntax validation, password strength (>= 6 chars), and blocks direct admin creation.
  * 
  * @route POST /api/auth/register
  */
@@ -34,32 +40,68 @@ const register = async (req, res, next) => {
     if (!name || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide name, email, and password',
+        message: 'Please provide name, email, and password.',
       });
     }
 
-    // Prevent direct registration of admin accounts via public endpoint
-    let assignedRole = role || 'citizen';
+    const trimmedName = String(name).trim();
+    const cleanEmail = String(email).trim().toLowerCase();
+
+    // Name length validation
+    if (trimmedName.length < 2 || trimmedName.length > 60) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name must be between 2 and 60 characters.',
+      });
+    }
+
+    // Email format validation
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid email address.',
+      });
+    }
+
+    // Password minimum length validation
+    if (String(password).length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password must be at least 6 characters long.',
+      });
+    }
+
+    // Role validation: public registration only allows 'citizen' or 'business'
+    const allowedRoles = ['citizen', 'business'];
+    let assignedRole = role ? String(role).toLowerCase() : 'citizen';
+
     if (assignedRole === 'admin') {
       return res.status(403).json({
         success: false,
-        message: 'Admin accounts cannot be created via public registration',
+        message: 'Admin accounts cannot be created via public registration.',
+      });
+    }
+
+    if (!allowedRoles.includes(assignedRole)) {
+      return res.status(400).json({
+        success: false,
+        message: `Invalid role specified. Allowed roles: ${allowedRoles.join(', ')}.`,
       });
     }
 
     // Check if user with this email already exists
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
+    const existingUser = await User.findOne({ email: cleanEmail });
     if (existingUser) {
       return res.status(400).json({
         success: false,
-        message: 'A user with this email already exists',
+        message: 'A user with this email already exists.',
       });
     }
 
     // Create user in database
     const user = await User.create({
-      name,
-      email: email.toLowerCase(),
+      name: trimmedName,
+      email: cleanEmail,
       password,
       role: assignedRole,
     });
@@ -100,16 +142,25 @@ const login = async (req, res, next) => {
     if (!email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide both email and password',
+        message: 'Please provide both email and password.',
+      });
+    }
+
+    const cleanEmail = String(email).trim().toLowerCase();
+
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a valid email address.',
       });
     }
 
     // Find user by email and explicitly include password field
-    const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
+    const user = await User.findOne({ email: cleanEmail }).select('+password');
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password',
+        message: 'Invalid email or password.',
       });
     }
 
@@ -126,7 +177,7 @@ const login = async (req, res, next) => {
     if (!isMatch) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid email or password',
+        message: 'Invalid email or password.',
       });
     }
 

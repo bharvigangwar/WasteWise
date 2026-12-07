@@ -288,7 +288,7 @@ export default function PartnersPage() {
                       value={coinsToRedeem}
                       onChange={(e) => setCoinsToRedeem(parseInt(e.target.value, 10) || 0)}
                       required
-                      className="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-center text-xl font-black text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-4 py-2.5 bg-white placeholder-gray-600 border border-gray-300 rounded-xl text-center text-xl font-black text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                     />
                     <div className="mt-2 text-center text-xs text-gray-500">
                       Discount value: <span className="font-bold text-gray-900">₹{(coinsToRedeem * (wallet.coinValueInRupees || 1)).toFixed(0)}</span>

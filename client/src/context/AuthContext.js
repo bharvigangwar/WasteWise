@@ -8,7 +8,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import api from '../lib/api';
 
-const AuthContext = createContext<any>(null);
+const AuthContext = createContext(null);
 
 /**
  * AuthProvider wraps the application and supplies authentication state to all components.
