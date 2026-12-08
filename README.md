@@ -1,7 +1,8 @@
-# WasteWise â€” AI-Powered Waste Segregation & Rewards Platform
+# WasteWise  AI-Powered Waste Segregation & Rewards Platform
 
 WasteWise is a full-stack smart waste segregation platform that incentivizes citizens to correctly sort household waste into categories (wet, dry, recyclable, e-waste, hazardous) using computer vision AI. Verified contributions reward citizens with **Green Coins**, an immutable ledger-backed digital currency redeemable for discounts at approved local merchant partners.
 
+Live Deployed Link : https://waste-wise-6ylv.vercel.app/
 ---
 
 ## Table of Contents
@@ -9,12 +10,11 @@ WasteWise is a full-stack smart waste segregation platform that incentivizes cit
 2. [Architecture Overview](#architecture-overview)
 3. [Technology Stack](#technology-stack)
 4. [Prerequisites](#prerequisites)
-5. [Quick Start (Single Command)](#quick-start-single-command)
-6. [Environment Variables](#environment-variables)
-7. [API Endpoints Reference](#api-endpoints-reference)
-8. [User Roles & Workflows](#user-roles--workflows)
-9. [Automated Verification & E2E Testing](#automated-verification--e2e-testing)
-10. [Deployment & Production Hosting](#deployment--production-hosting)
+5. [Environment Variables](#environment-variables)
+6. [API Endpoints Reference](#api-endpoints-reference)
+7. [User Roles & Workflows](#user-roles--workflows)
+8. [Automated Verification & E2E Testing](#automated-verification--e2e-testing)
+9. [Deployment & Production Hosting](#deployment--production-hosting)
 
 ---
 
@@ -96,51 +96,6 @@ flowchart TD
 - [MongoDB](https://www.mongodb.com/) (local instance running on `localhost:27017` or MongoDB Atlas URI)
 - (Optional) [Google Gemini API Key](https://aistudio.google.com/) for live AI classification
 - (Optional) [Cloudinary Account](https://cloudinary.com/) for cloud image storage
-
----
-
-## Quick Start (Single Command)
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/your-username/WasteWise.git
-cd WasteWise
-```
-
-### 2. Configure Environment Variables
-Copy the example environment files for both server and client:
-```bash
-# Server environment
-cp server/.env.example server/.env
-
-# Client environment
-cp client/.env.example client/.env.local
-```
-*(Adjust keys in `server/.env` as needed. The platform includes full offline fallbacks if Gemini or Cloudinary keys are omitted!)*
-
-### 3. Install All Dependencies
-```bash
-npm run install:all
-```
-
-### 4. Seed Default Administrator Account
-```bash
-npm run seed:admin
-```
-*Creates initial administrator (`admin@wastewise.com` / `Admin@123456`).*
-
-### 5. Start the Entire Platform with a Single Command
-```bash
-# For development (with live reload & nodemon):
-npm run dev
-
-# OR for production:
-npm start
-```
-
-Both services will boot up concurrently:
-- **Frontend Application**: [http://localhost:3000](http://localhost:3000)
-- **Backend API Server**: [http://localhost:5000](http://localhost:5000)
 
 ---
 
